@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { ArrowUpRight, BookOpen, FileText, Download, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileText, Download } from 'lucide-react';
 
 interface MediaPageProps {
   onNavigate?: (page: string) => void;
@@ -37,48 +37,109 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
     {
       date: 'August 2026',
       category: 'Platform Training',
-      title: 'Read Afghanistan\'s Climate Risk Yourself',
+      title: "Read Afghanistan's Climate Risk Yourself",
       desc: 'Free online training session on the Chashma-Sar Multi-Hazard Intelligence Platform, drawing 108 registrants across 80+ organizations.',
       img: '/assets/mirab/about_who_we_are.jpg'
     }
   ];
 
-  // Bi-weekly Climate & Water Risk Bulletins (No images, direct links)
+  // Direct PDF downloads from /public/documents/ matching the files in your documents folder
   const bulletins = [
     {
       issue: 'Issue #9',
       date: 'October 2026',
       title: 'El Niño Outlook & New Water Year Risk Assessment',
-      desc: 'Confirmed strong El Niño outlook (83% chance strongest since 1950) and recommended advance planning for drought and flash floods.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Confirmed strong El Niño outlook and recommended advance planning for drought and flash floods.',
+      fileUrl: '/documents/issue-9.pdf',
+      fileName: 'issue-9.pdf'
     },
     {
       issue: 'Issue #8',
       date: 'September 2026',
       title: 'Summer Rain Deficit & Basin Water Balances',
-      desc: 'Detailed breakdown of severe-to-extreme summer rain deficits across 8 eastern provinces.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Detailed breakdown of severe-to-extreme summer rain deficits across eastern provinces and water balance shifts.',
+      fileUrl: '/documents/issue-8.pdf',
+      fileName: 'issue-8.pdf'
     },
     {
-      issue: 'Issue #6 & #7',
+      issue: 'Issue #7',
       date: 'July 2026',
-      title: 'Mid-Year Heatwave & Flash-Flood Risk Warnings',
-      desc: 'Tracked 40-46°C heat in the south and flagged heavy rain and flash-flood risks for Kunar, Nangarhar, and Khost.',
-      url: 'https://chashma-sar.com/bulletins'
+      title: 'Mid-Year Flash-Flood & Monsoon Risk Update',
+      desc: 'Flagged heavy rain and flash-flood risks across eastern and south-eastern provinces.',
+      fileUrl: '/documents/issue-7.pdf',
+      fileName: 'issue-7.pdf'
+    },
+    {
+      issue: 'Issue #6',
+      date: 'July 2026',
+      title: 'Summer Heatwave & Thermal Stress Bulletin',
+      desc: 'Tracked extreme summer heat conditions and high-temperature risk across vulnerable districts.',
+      fileUrl: '/documents/issue-6.pdf',
+      fileName: 'issue-6.pdf'
     },
     {
       issue: 'Issue #5',
       date: 'June 2026',
       title: 'Agricultural Drought & Dust Season Analysis',
-      desc: 'Mapped drought conditions across 30 provinces at harvest time and the onset of dust storm seasons in 7 south-western provinces.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Mapped drought conditions at harvest time and the onset of dust storm seasons across south-western provinces.',
+      fileUrl: '/documents/issue-5.pdf',
+      fileName: 'issue-5.pdf'
     },
     {
-      issue: 'Issue #2 to #4',
-      date: 'April – May 2026',
-      title: 'Spring Rain-on-Snow Floods & Crop Stress Reports',
-      desc: 'Warned of north-eastern rain-on-snow floods and stressed wheat harvests in Badghis, Faryab, Herat, and Kunduz.',
-      url: 'https://chashma-sar.com/bulletins'
+      issue: 'Issue #4',
+      date: 'May 2026',
+      title: 'Late-Spring Crop Stress & Water Availability Update',
+      desc: 'Assessed agricultural stress and seasonal moisture conditions across key farming provinces.',
+      fileUrl: '/documents/issue-4.pdf',
+      fileName: 'issue-4.pdf'
+    },
+    {
+      issue: 'Issue #3',
+      date: 'May 2026',
+      title: 'Spring Flood & Hydrological Risk Bulletin',
+      desc: 'Tracked spring runoff, river basin conditions, and flood exposure across vulnerable communities.',
+      fileUrl: '/documents/issue-3.pdf',
+      fileName: 'issue-3.pdf'
+    },
+    {
+      issue: 'Issue #2',
+      date: 'April 2026',
+      title: 'Spring Rain-on-Snow Floods & Wheat Harvest Alert',
+      desc: 'Covered spring rain-on-snow flood risks and crop stress across provinces including Badghis, Faryab, Herat, and Kunduz.',
+      fileUrl: '/documents/issue-2.pdf',
+      fileName: 'issue-2.pdf'
+    },
+    {
+      issue: 'Issue #1',
+      date: 'July 2026',
+      title: 'Inaugural Climate & Water Risk Bulletin',
+      desc: 'Launch edition introducing district-level climate, water, and multi-hazard intelligence for practitioners.',
+      fileUrl: '/documents/issue-1.pdf',
+      fileName: 'issue-1.pdf'
+    },
+    {
+      issue: 'Emergency (EN)',
+      date: 'July 2026',
+      title: 'Emergency Risk Briefing (English)',
+      desc: 'Rapid hazard briefing document in English.',
+      fileUrl: '/documents/emergency.pdf',
+      fileName: 'emergency.pdf'
+    },
+    {
+      issue: 'Emergency (FA)',
+      date: 'July 2026',
+      title: 'Emergency Risk Briefing (Farsi / Dari)',
+      desc: 'Rapid hazard briefing document in Farsi / Dari.',
+      fileUrl: '/documents/emergency-farsi.pdf',
+      fileName: 'emergency-farsi.pdf'
+    },
+    {
+      issue: 'Documentation',
+      date: 'July 2026',
+      title: 'Chashma-Sar Platform Documentation',
+      desc: 'Technical documentation covering platform methodology, indicators, and district-level intelligence.',
+      fileUrl: '/documents/Platform-documentation.pdf',
+      fileName: 'Platform-documentation.pdf'
     }
   ];
 
@@ -139,27 +200,35 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
           ))}
         </div>
 
-        {/* Climate & Water Risk Bulletins Section (No images, direct links) */}
-        <div className="mb-20 lg:mb-28">
-          <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-[#F59E0B] font-bold text-xs uppercase tracking-widest block mb-2">
-              Early Warning Intelligence
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#123E30] tracking-tight">
-              Climate & Water Risk Bulletins (2026)
-            </h2>
-            <p className="text-gray-600 text-sm mt-3">
-              Plain-language risk updates reaching 1,000+ practitioners across 200+ organizations every two weeks.
-            </p>
+        {/* Single Bulletins Section with Direct PDF Downloads */}
+        <section id="bulletins" className="mb-20 lg:mb-28">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-[#F59E0B] font-bold text-xs uppercase tracking-widest block mb-2">
+                Early Warning Intelligence
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#123E30] tracking-tight">
+                Climate & Water Risk Bulletins
+              </h2>
+              <p className="text-gray-600 text-sm mt-2 max-w-2xl">
+                Direct PDF downloads for bi-weekly risk bulletins, emergency briefings, and platform documentation.
+              </p>
+            </div>
+
+            {downloadedDoc && (
+              <span className="text-xs text-[#0D9488] font-bold">
+                Downloading {downloadedDoc}...
+              </span>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {bulletins.map((bulletin, index) => (
               <a
                 key={index}
-                href={bulletin.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={bulletin.fileUrl}
+                download={bulletin.fileName}
+                onClick={() => handleDownload(bulletin.fileName)}
                 className="bg-[#FDFBF7] p-6 rounded-2xl border border-amber-100 hover:border-[#F59E0B] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group cursor-pointer"
               >
                 <div>
@@ -177,13 +246,13 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
                 <div className="pt-4 mt-4 border-t border-amber-100/60 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
-                  <span>Read Full Bulletin</span>
-                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span>Download PDF ({bulletin.fileName})</span>
+                  <Download className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
                 </div>
               </a>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Publications & Research Section */}
         <div className="pt-10 pb-16 lg:pb-24 border-t border-gray-100">
@@ -227,14 +296,15 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDownload('fellowship_brief')}
+                  <a
+                    href="/documents/Platform-documentation.pdf"
+                    download="Platform-documentation.pdf"
+                    onClick={() => handleDownload('Platform-documentation.pdf')}
                     className="p-2 text-[#123E30] hover:text-[#F59E0B] rounded-lg transition-colors cursor-pointer shrink-0"
-                    title="Download executive brief"
+                    title="Download documentation PDF"
                   >
                     <Download className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-[#FDFBF7] border border-amber-100 flex items-start justify-between gap-4">
@@ -249,21 +319,16 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDownload('hydrology_papers')}
+                  <a
+                    href="/documents/issue-9.pdf"
+                    download="issue-9.pdf"
+                    onClick={() => handleDownload('issue-9.pdf')}
                     className="p-2 text-[#123E30] hover:text-[#F59E0B] rounded-lg transition-colors cursor-pointer shrink-0"
-                    title="Download assessment paper"
+                    title="Download latest bulletin PDF"
                   >
                     <Download className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
-
-                {downloadedDoc && (
-                  <p className="text-xs text-[#0D9488] font-bold">
-                    Document brief downloaded successfully.
-                  </p>
-                )}
               </div>
             </div>
           </div>

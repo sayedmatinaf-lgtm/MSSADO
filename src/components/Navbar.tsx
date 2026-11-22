@@ -18,7 +18,8 @@ export const NAV_ITEMS = [
   { name: 'FOCUS AREA', id: 'focus-area' },
   { name: 'PROJECTS', id: 'projects' },
   { name: 'MEDIA', id: 'media' },
-  { name: 'CONTACT', id: 'contact' }
+  { name: 'CONTACT', id: 'contact' },
+  { name: 'PLATFORM', id: 'platform' }
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenDonate }) => {

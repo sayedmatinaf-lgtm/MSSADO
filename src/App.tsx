@@ -16,7 +16,7 @@ import { MediaPage } from './pages/MediaPage';
 import { ContactPage } from './pages/ContactPage';
 import { DonateModal } from './components/DonateModal';
 import { FOCUS_AREAS, PROJECTS } from './data/websiteData';
-
+import {PlatformPage} from './pages/PlatformPage';
 export default function App() {
   // Parse initial route from URL hash
   const getInitialPage = () => {
@@ -30,7 +30,7 @@ export default function App() {
     if (cleanHash === 'projects' || cleanHash === 'project-achievements') return 'projects';
     if (cleanHash === 'media') return 'media';
     if (cleanHash === 'contact') return 'contact';
-
+    if (cleanHash === 'platform') return 'platform';
     // Focus area subpages
     if (cleanHash.startsWith('focus/')) {
       const focusId = cleanHash.replace('focus/', '');
@@ -150,6 +150,7 @@ export default function App() {
         {currentPage === 'media' && <MediaPage onNavigate={navigateTo} />}
 
         {currentPage === 'contact' && <ContactPage />}
+        {currentPage === 'platform' && <PlatformPage />}
       </main>
 
       {/* Global Footer */}
