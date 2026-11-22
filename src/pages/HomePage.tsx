@@ -4,8 +4,16 @@
  */
 
 import React, { useState } from 'react';
-import { ArrowUpRight, Phone, Heart, Calendar, MapPin, CheckCircle, Clock, SquareChartGantt, ChevronRight, CalendarFold, Satellite, ExternalLink } from 'lucide-react';
-import { PROJECTS, FOCUS_AREAS, PARTNERS_ROW1, PARTNERS_ROW2 } from '../data/websiteData';
+import {
+  ArrowUpRight,
+  Phone,
+  CheckCircle,
+  SquareChartGantt,
+  ChevronRight,
+  CalendarFold,
+  Satellite
+} from 'lucide-react';
+import { PARTNERS_ROW1, PARTNERS_ROW2 } from '../data/websiteData';
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -30,7 +38,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: 'Community-Led Water Safety Initiative',
       subtitle: 'Baloch Village, Kang District, Nimruz',
       image: '/assets/mirab/project_safe_water_main.jpg',
-      description: 'Installing household bio-sand filters, safe storage, and hands-on construction, use, and maintenance training for vulnerable rural households.'
+      description:
+        'Installing household bio-sand filters, safe storage, and hands-on construction, use, and maintenance training for vulnerable rural households.'
     },
     {
       id: 'flood-reduction',
@@ -38,7 +47,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: 'Community-Based Flood Early Warning',
       subtitle: 'Guzara District, Herat (AWEC / Just Future)',
       image: '/assets/mirab/project_flood_main.jpg',
-      description: 'Setting up village early-warning systems, training 52 volunteer "human sensors" to read gauges, and passing flood warnings downstream.'
+      description:
+        'Setting up village early-warning systems, training 52 volunteer "human sensors" to read gauges, and passing flood warnings downstream.'
     },
     {
       id: 'green-legacy',
@@ -46,13 +56,15 @@ export const HomePage: React.FC<HomePageProps> = ({
       title: 'Green Legacy Campaign',
       subtitle: 'School Tree-Planting in Badghis',
       image: '/assets/mirab/project_green_legacy_main.jpg',
-      description: 'Planting climate-resilient trees across multiple schools in Qala-e-Naw, Badghis, in collaboration with TLO and CECOP.'
+      description:
+        'Planting climate-resilient trees across multiple schools in Qala-e-Naw, Badghis, in collaboration with TLO and CECOP.'
     }
   ];
 
-  const filteredCauses = activeTab === 'all'
-    ? featuredCauses
-    : featuredCauses.filter((c) => c.category === activeTab);
+  const filteredCauses =
+    activeTab === 'all'
+      ? featuredCauses
+      : featuredCauses.filter((c) => c.category === activeTab);
 
   // Upcoming Events & Key 2026 Milestones
   const upcomingEvents = [
@@ -88,56 +100,27 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   ];
 
-  // Bi-weekly Climate & Water Risk Bulletins Preview for Home Page
+  // Bi-weekly Climate & Water Risk Bulletins Preview linked to Media page
   const bulletinsPreview = [
     {
       issue: 'Issue #9',
       date: 'October 2026',
       title: 'El Niño Outlook & New Water Year Risk Assessment',
-      desc: 'Confirmed strong El Niño outlook and recommended advance planning for drought and flash floods.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Confirmed strong El Niño outlook and recommended advance planning for drought and flash floods.'
     },
     {
       issue: 'Issue #8',
       date: 'September 2026',
       title: 'Summer Rain Deficit & Basin Water Balances',
-      desc: 'Detailed breakdown of severe-to-extreme summer rain deficits across 8 eastern provinces.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Detailed breakdown of severe-to-extreme summer rain deficits across 8 eastern provinces.'
     },
     {
       issue: 'Issue #6 & #7',
       date: 'July 2026',
       title: 'Mid-Year Heatwave & Flash-Flood Risk Warnings',
-      desc: 'Tracked 40-46°C heat in the south and flagged heavy rain and flash-flood risks.',
-      url: 'https://chashma-sar.com/bulletins'
+      desc: 'Tracked 40-46°C heat in the south and flagged heavy rain and flash-flood risks.'
     }
   ];
-
-  // Testimonials / Stakeholder Feedback
-  const testimonials = [
-    {
-      quote: 'Thank you for your services - your data were so useful.',
-      name: 'Civil Engineer Subscriber',
-      role: 'Climate & Water Risk Bulletin Recipient',
-      avatar: '/src/assets/images/charius_hope_child_1793386759958.jpg'
-    },
-    {
-      quote: 'MSSADO empowers national institutions with credible primary field evidence and geospatial hazard intelligence.',
-      name: 'Dr. Najibullah Loodin',
-      role: 'Head of Research, MSSADO',
-      avatar: '/src/assets/images/volunteer_team_1_1793386760194.jpg'
-    },
-    {
-      quote: 'An extraordinary achievement for Afghanistan—providing open-access multi-hazard intelligence across all 34 provinces.',
-      name: 'AWAP Water Resources Reviewer',
-      role: 'World Bank-chaired Forum',
-      avatar: '/src/assets/images/volunteer_team_2_1793386760618.jpg'
-    }
-  ];
-
-
-
-
 
   return (
     <div className="w-full bg-white text-gray-900 font-sans">
@@ -202,10 +185,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="relative w-full max-w-[480px]">
                 <div className="relative aspect-square w-full rounded-[45%_55%_65%_35%/50%_45%_55%_50%] overflow-hidden shadow-2xl border-4 border-amber-50">
                   <img
-  src="/assets/mirab/project_2.jpg"
-  alt="Community engagement in Herat"
-  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-/>
+                    src="/assets/mirab/project_2.jpg"
+                    alt="Community engagement in Herat"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
 
                 <div className="absolute -bottom-6 -right-4 bg-white p-4 rounded-2xl shadow-xl border border-amber-100 flex items-center gap-3.5 max-w-[240px]">
@@ -445,24 +428,21 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
 
-            <a
-              href="https://chashma-sar.com/bulletins"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => onNavigate('media')}
               className="inline-flex items-center gap-2 text-sm font-bold text-[#F59E0B] hover:text-[#D97706] cursor-pointer"
             >
               <span>View All Bulletins</span>
               <ArrowUpRight className="w-4 h-4" />
-            </a>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {bulletinsPreview.map((bulletin, idx) => (
-              <a
+              <div
                 key={idx}
-                href={bulletin.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => onNavigate('media')}
                 className="bg-white p-6 rounded-2xl border border-amber-100 hover:border-[#F59E0B] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
               >
                 <div>
@@ -481,9 +461,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
                   <span>Read Full Bulletin</span>
-                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -505,7 +485,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
               >
                 <div className="relative h-56 w-full overflow-hidden bg-gray-100">
-                  <img src={evt.image} alt={evt.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img
+                    src={evt.image}
+                    alt={evt.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                   <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
                     {evt.category}
                   </div>
@@ -561,8 +545,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
       </section>
-
-     
 
       {/* ---------------- 11. Partners & Alliances Strip ---------------- */}
       <section className="w-full py-12 bg-[#FDFBF7] border-t border-gray-100">
