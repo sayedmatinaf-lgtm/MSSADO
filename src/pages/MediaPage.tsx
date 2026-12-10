@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { ArrowUpRight, BookOpen, FileText, Download } from 'lucide-react';
+import { Cop31Card } from '../components/Cop31Card';
 
 interface MediaPageProps {
   onNavigate?: (page: string) => void;
@@ -161,8 +162,9 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
       </section>
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20 py-16 lg:py-24">
-        {/* 3 Top Cards Grid (Featured Events / Recent Milestones) */}
+        {/* Featured Events / Recent Milestones */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 lg:mb-28">
+          <Cop31Card />
           {mediaCards.map((card, idx) => (
             <div
               key={idx}

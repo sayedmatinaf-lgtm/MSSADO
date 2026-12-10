@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Facebook, Linkedin, Youtube, Menu, X, Phone, MapPin, Search, Heart ,SatelliteDish} from 'lucide-react';
+import { Facebook, Linkedin, Youtube, Menu, X, Phone, MapPin, Search, ChevronDown, SatelliteDish} from 'lucide-react';
 
 interface NavbarProps {
   currentPage: string;
@@ -22,20 +22,32 @@ export const NAV_ITEMS = [
   { name: 'PLATFORM', id: 'platform' }
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenDonate }) => {
+const [home, about, focus, projects, media, contact, platform] = NAV_ITEMS;
+
+const navigation = [
+  { ...home, items: [] },
+  { name: 'ORGANIZATION', id: 'organization', items: [about, media] },
+  { name: 'OUR WORK', id: 'our-work', items: [focus, projects] },
+  { ...platform, items: [] },
+  { ...contact, items: [] },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleLinkClick = (id: string) => {
     onNavigate(id);
     setMobileMenuOpen(false);
+    setOpenGroup(null);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      onNavigate('projects');
+      handleLinkClick('projects');
       setSearchOpen(false);
     }
   };
@@ -47,6 +59,68 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
     if (currentPage.startsWith('project-') && id === 'projects') return true;
     return false;
   };
+
+  const renderNavigation = (mobile: boolean) =>
+    navigation.map(({ name, id, items }) => {
+      const grouped = items.length > 0;
+      const expanded = openGroup === id;
+      const active = grouped ? items.some((item) => isItemActive(item.id)) : isItemActive(id);
+      const layout = mobile ? 'w-full justify-between text-sm' : 'whitespace-nowrap';
+
+      return (
+        <div
+          key={id}
+          className="relative"
+          onBlur={(event) => {
+            if (!mobile && expanded && !event.currentTarget.contains(event.relatedTarget)) {
+              setOpenGroup(null);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && expanded) {
+              event.currentTarget.querySelector('button')?.focus();
+              setOpenGroup(null);
+            }
+          }}
+        >
+          <button
+            type="button"
+            aria-expanded={grouped ? expanded : undefined}
+            aria-current={currentPage === id ? 'page' : undefined}
+            onClick={() => {
+              if (grouped) setOpenGroup(expanded ? null : id);
+              else handleLinkClick(id);
+            }}
+            className={`relative flex items-center gap-1.5 py-2 text-left font-bold tracking-wider cursor-pointer hover:text-[#123E30] ${layout} ${active ? 'text-[#123E30]' : 'text-gray-600'}`}
+          >
+            {name}
+            {grouped && <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />}
+            {active && !mobile && (
+              <span className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#F59E0B]" />
+            )}
+          </button>
+          {expanded && (
+            <ul className={mobile
+              ? 'ml-2 border-l border-gray-200 pl-3'
+              : 'absolute left-0 top-full z-50 min-w-44 rounded-xl border border-gray-100 bg-white p-1.5 shadow-lg'}
+            >
+              {items.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    aria-current={currentPage === item.id ? 'page' : undefined}
+                    onClick={() => handleLinkClick(item.id)}
+                    className={`block w-full whitespace-nowrap rounded-lg px-3 py-2.5 text-left text-xs font-bold tracking-wider cursor-pointer hover:bg-amber-50 hover:text-[#123E30] ${isItemActive(item.id) ? 'bg-amber-50 text-[#123E30]' : 'text-gray-600'}`}
+                  >
+                    {item.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      );
+    });
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-xs">
@@ -132,28 +206,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-7 xl:space-x-9 text-[13px] font-bold tracking-wider text-gray-700 uppercase">
-          {NAV_ITEMS.map((link) => {
-            const active = isItemActive(link.id);
-            return (
-              <button
-                key={link.name}
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.id);
-                }}
-                className={`relative py-2 text-left transition-colors cursor-pointer hover:text-[#123E30] ${
-                  active ? 'text-[#123E30] font-extrabold' : 'text-gray-600'
-                }`}
-              >
-                <span>{link.name}</span>
-                {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#F59E0B] rounded-full" />
-                )}
-              </button>
-            );
-          })}
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 text-[13px] lg:flex xl:gap-8">
+          {renderNavigation(false)}
         </nav>
 
         {/* Right Action Zone: Search + Donate Button */}
@@ -207,7 +261,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
           
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => {
+              setMobileMenuOpen(!mobileMenuOpen);
+              setOpenGroup(null);
+            }}
+            aria-expanded={mobileMenuOpen}
             className="p-2 text-gray-700 hover:text-black focus:outline-hidden cursor-pointer"
             aria-label="Toggle Navigation"
           >
@@ -219,24 +277,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-gray-100 px-6 py-5 shadow-xl space-y-4 animate-fade-in">
-          {NAV_ITEMS.map((link) => {
-            const active = isItemActive(link.id);
-            return (
-              <button
-                key={link.name}
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick(link.id);
-                }}
-                className={`block w-full text-left py-2 text-sm font-bold tracking-wider cursor-pointer ${
-                  active ? 'text-[#123E30] pl-3 border-l-4 border-[#F59E0B] bg-amber-50/50' : 'text-gray-700 hover:text-[#123E30]'
-                }`}
-              >
-                {link.name}
-              </button>
-            );
-          })}
+          <nav aria-label="Main navigation" className="space-y-1">
+            {renderNavigation(true)}
+          </nav>
           <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-gray-600">
             <span className="text-xs text-gray-500">Contact: +93 796645685</span>
             <div className="flex items-center gap-3">

@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { Cop31Card } from '../components/Cop31Card';
+
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
@@ -87,16 +89,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       location: 'Online Webinar (80+ Participants)',
       image: '/assets/mirab/elnino.jpg',
       category: 'Featured Event'
-    },
-    {
-      date: '26',
-      month: 'Apr',
-      badgeColor: 'bg-[#EF4444]',
-      title: 'AWAP Water Resources Management Presentation',
-      time: 'April 26, 2026',
-      location: 'World Bank-chaired AWAP Sub-Group',
-      image: '/assets/mirab/project_kabul_dialogue_main.jpg',
-      category: 'Coordination'
     }
   ];
 
@@ -295,7 +287,136 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ---------------- 4. Projects & Field Delivery Grid ---------------- */}
+      {/* ---------------- 4. Media & Key Events ---------------- */}
+      <section className="w-full py-20 lg:py-28 bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#123E30] tracking-tight">
+              Media & Publications 2026
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Cop31Card />
+            {upcomingEvents.map((evt, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+              >
+                <div className="relative h-56 w-full overflow-hidden bg-gray-100">
+                  <img
+                    src={evt.image}
+                    alt={evt.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    {evt.category}
+                  </div>
+                </div>
+
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-heading text-lg font-bold text-gray-900 group-hover:text-[#123E30] transition-colors leading-snug mb-3">
+                      {evt.title}
+                    </h3>
+                    <div className="space-y-1.5 text-xs text-gray-500 mb-6">
+                      <div className="flex items-center gap-2">
+                        <CalendarFold className="w-3.5 h-3.5 text-[#F59E0B]" />
+                        <span>{evt.time}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('media')}
+                    className="w-full bg-gray-50 hover:bg-[#123E30] text-gray-800 hover:text-white py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Learn More
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- 5. Photo Strip ---------------- */}
+      <section className="w-full py-2 bg-gray-50">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div className="h-44 sm:h-52 overflow-hidden">
+            <img src="/assets/mirab/project_overview_top.jpg" alt="Field activity" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div className="h-44 sm:h-52 overflow-hidden">
+            <img src="/assets/mirab/project_safe_water_main.jpg" alt="Safe water" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div className="h-44 sm:h-52 overflow-hidden">
+            <img src="/assets/mirab/about_who_we_are.jpg" alt="Filter training" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div className="h-44 sm:h-52 overflow-hidden">
+            <img src="/assets/mirab/project_green_legacy_main.jpg" alt="Tree planting" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div className="h-44 sm:h-52 overflow-hidden col-span-2 sm:col-span-1">
+            <img src="/assets/mirab/project_women_main.jpg" alt="Women safety training" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- 6. Climate & Water Risk Bulletins Preview Section ---------------- */}
+      <section className="w-full py-20 lg:py-28 bg-[#FDFBF7] border-y border-amber-100/60">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+            <div>
+              <span className="text-[#F59E0B] font-bold text-xs uppercase tracking-widest block mb-2">
+                Early Warning Intelligence
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#123E30] tracking-tight">
+                Latest Climate & Water Risk Bulletins
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('media')}
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#F59E0B] hover:text-[#D97706] cursor-pointer"
+            >
+              <span>View All Bulletins</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {bulletinsPreview.map((bulletin, idx) => (
+              <div
+                key={idx}
+                onClick={() => onNavigate('media')}
+                className="bg-white p-6 rounded-2xl border border-amber-100 hover:border-[#F59E0B] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="bg-[#123E30] text-white text-[11px] font-bold px-2.5 py-1 rounded-md">
+                      {bulletin.issue}
+                    </span>
+                    <span className="text-xs text-gray-500 font-medium">{bulletin.date}</span>
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-gray-900 group-hover:text-[#123E30] transition-colors mb-2">
+                    {bulletin.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                    {bulletin.desc}
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
+                  <span>Read Full Bulletin</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- 7. Projects & Field Delivery Grid ---------------- */}
       <section className="w-full py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -386,134 +507,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                   >
                     <span>Read More</span>
                     <ChevronRight className="w-3.5 h-3.5 fill-current" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- 5. Photo Strip ---------------- */}
-      <section className="w-full py-2 bg-gray-50">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-          <div className="h-44 sm:h-52 overflow-hidden">
-            <img src="/assets/mirab/project_overview_top.jpg" alt="Field activity" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div className="h-44 sm:h-52 overflow-hidden">
-            <img src="/assets/mirab/project_safe_water_main.jpg" alt="Safe water" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div className="h-44 sm:h-52 overflow-hidden">
-            <img src="/assets/mirab/about_who_we_are.jpg" alt="Filter training" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div className="h-44 sm:h-52 overflow-hidden">
-            <img src="/assets/mirab/project_green_legacy_main.jpg" alt="Tree planting" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </div>
-          <div className="h-44 sm:h-52 overflow-hidden col-span-2 sm:col-span-1">
-            <img src="/assets/mirab/project_women_main.jpg" alt="Women safety training" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- 6. Climate & Water Risk Bulletins Preview Section ---------------- */}
-      <section className="w-full py-20 lg:py-28 bg-[#FDFBF7] border-y border-amber-100/60">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
-            <div>
-              <span className="text-[#F59E0B] font-bold text-xs uppercase tracking-widest block mb-2">
-                Early Warning Intelligence
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#123E30] tracking-tight">
-                Latest Climate & Water Risk Bulletins
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('media')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#F59E0B] hover:text-[#D97706] cursor-pointer"
-            >
-              <span>View All Bulletins</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {bulletinsPreview.map((bulletin, idx) => (
-              <div
-                key={idx}
-                onClick={() => onNavigate('media')}
-                className="bg-white p-6 rounded-2xl border border-amber-100 hover:border-[#F59E0B] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="bg-[#123E30] text-white text-[11px] font-bold px-2.5 py-1 rounded-md">
-                      {bulletin.issue}
-                    </span>
-                    <span className="text-xs text-gray-500 font-medium">{bulletin.date}</span>
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-gray-900 group-hover:text-[#123E30] transition-colors mb-2">
-                    {bulletin.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    {bulletin.desc}
-                  </p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
-                  <span>Read Full Bulletin</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- 7. Media & Key Events ---------------- */}
-      <section className="w-full py-20 lg:py-28 bg-white">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-20">
-          <div className="text-center max-w-xl mx-auto mb-14">
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#123E30] tracking-tight">
-              Media & Publications 2026
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {upcomingEvents.map((evt, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
-              >
-                <div className="relative h-56 w-full overflow-hidden bg-gray-100">
-                  <img
-                    src={evt.image}
-                    alt={evt.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
-                    {evt.category}
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-gray-900 group-hover:text-[#123E30] transition-colors leading-snug mb-3">
-                      {evt.title}
-                    </h3>
-                    <div className="space-y-1.5 text-xs text-gray-500 mb-6">
-                      <div className="flex items-center gap-2">
-                        <CalendarFold className="w-3.5 h-3.5 text-[#F59E0B]" />
-                        <span>{evt.time}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('media')}
-                    className="w-full bg-gray-50 hover:bg-[#123E30] text-gray-800 hover:text-white py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    Learn More
                   </button>
                 </div>
               </div>
