@@ -9,10 +9,9 @@ import { NAV_ITEMS } from './Navbar';
 
 interface FooterProps {
   onNavigate: (page: string) => void;
-  onOpenDonate?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDonate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -103,15 +102,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDonate }) => {
                   </button>
                 </li>
               ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenDonate}
-                  className="text-[#F59E0B] hover:underline cursor-pointer font-semibold"
-                >
-                  Donate now
-                </button>
-              </li>
             </ul>
           </div>
 

@@ -15,6 +15,8 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { MediaPage } from './pages/MediaPage';
 import { Cop31ReportPage } from './pages/Cop31ReportPage';
 import { COP31_ROUTE } from './data/cop31';
+import { POST_COP31_ROUTE } from './data/postCop31';
+import { PostCop31ReportPage } from './pages/PostCop31ReportPage';
 import { ContactPage } from './pages/ContactPage';
 import { DonateModal } from './components/DonateModal';
 import { FOCUS_AREAS, PROJECTS } from './data/websiteData';
@@ -32,6 +34,7 @@ export default function App() {
     if (cleanHash === 'projects' || cleanHash === 'project-achievements') return 'projects';
     if (cleanHash === 'media') return 'media';
     if (cleanHash === COP31_ROUTE) return COP31_ROUTE;
+    if (cleanHash === POST_COP31_ROUTE) return POST_COP31_ROUTE;
     if (cleanHash === 'contact') return 'contact';
     if (cleanHash === 'platform') return 'platform';
     // Focus area subpages
@@ -152,13 +155,14 @@ export default function App() {
 
         {currentPage === 'media' && <MediaPage onNavigate={navigateTo} />}
         {currentPage === COP31_ROUTE && <Cop31ReportPage onBack={() => navigateTo('media')} />}
+        {currentPage === POST_COP31_ROUTE && <PostCop31ReportPage onBack={() => navigateTo('media')} />}
 
         {currentPage === 'contact' && <ContactPage />}
         {currentPage === 'platform' && <PlatformPage />}
       </main>
 
       {/* Global Footer */}
-      <Footer onNavigate={navigateTo} onOpenDonate={() => setDonateOpen(true)} />
+      <Footer onNavigate={navigateTo} />
 
       {/* Interactive Charity Donation Modal */}
       <DonateModal

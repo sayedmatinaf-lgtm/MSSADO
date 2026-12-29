@@ -6,6 +6,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, BookOpen, FileText, Download } from 'lucide-react';
 import { Cop31Card } from '../components/Cop31Card';
+import { PostCop31Card } from '../components/PostCop31Card';
+import { EL_NINO_VIDEO_URL } from '../data/elNino';
 
 interface MediaPageProps {
   onNavigate?: (page: string) => void;
@@ -25,6 +27,7 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
       date: 'October 2026',
       category: 'Featured Event',
       title: 'El Niño 2026-2027: Implications for Afghanistan',
+      url: EL_NINO_VIDEO_URL,
       desc: 'Online webinar co-organized with AWEP Net bringing 80+ practitioners together to prepare early for winter and spring flood and drought hazards.',
       img: '/assets/mirab/elnino.jpg'
     },
@@ -34,13 +37,6 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
       title: 'Herat Urban Drinking-Water Survey',
       desc: 'Community-based assessment surveying 387 households across four urban districts with Jami University, featuring a live interactive monitoring dashboard.',
       img: '/assets/mirab/project_glaciers_main.jpg'
-    },
-    {
-      date: 'August 2026',
-      category: 'Platform Training',
-      title: "Read Afghanistan's Climate Risk Yourself",
-      desc: 'Free online training session on the Chashma-Sar Multi-Hazard Intelligence Platform, drawing 108 registrants across 80+ organizations.',
-      img: '/assets/mirab/about_who_we_are.jpg'
     }
   ];
 
@@ -164,11 +160,12 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-20 py-16 lg:py-24">
         {/* Featured Events / Recent Milestones */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 lg:mb-28">
+          <PostCop31Card />
           <Cop31Card />
           {mediaCards.map((card, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+              className="relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
             >
               <div className="w-full aspect-[406/240] overflow-hidden bg-gray-100">
                 <img
@@ -193,10 +190,13 @@ export const MediaPage: React.FC<MediaPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
+                {card.url ? <a href={card.url} target="_blank" rel="noopener noreferrer" className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#9A5200] hover:text-[#123E30] after:absolute after:inset-0 after:content-['']">
+                  <span>Watch Video</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a> : <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#F59E0B] group-hover:text-[#D97706]">
                   <span>Explore Report</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
+                </div>}
               </div>
             </div>
           ))}

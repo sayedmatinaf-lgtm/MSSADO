@@ -4,6 +4,8 @@
  */
 
 import { Cop31Card } from '../components/Cop31Card';
+import { PostCop31Card } from '../components/PostCop31Card';
+import { EL_NINO_VIDEO_URL } from '../data/elNino';
 
 import React, { useState } from 'react';
 import {
@@ -72,19 +74,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const upcomingEvents = [
     {
       date: '17',
-      month: 'Aug',
-      badgeColor: 'bg-[#F59E0B]',
-      title: "Read Afghanistan's Climate Risk Yourself",
-      time: 'August 17, 2026',
-      location: 'Virtual Training (108 Registrants, 80+ Orgs)',
-      image: '/assets/mirab/about_who_we_are.jpg',
-      category: 'Platform Training'
-    },
-    {
-      date: '17',
       month: 'Oct',
       badgeColor: 'bg-[#0D9488]',
       title: 'El Niño 2026-2027: Implications for Afghanistan',
+      url: EL_NINO_VIDEO_URL,
       time: 'October 17, 2026',
       location: 'Online Webinar (80+ Participants)',
       image: '/assets/mirab/elnino.jpg',
@@ -297,11 +290,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <PostCop31Card />
             <Cop31Card />
             {upcomingEvents.map((evt, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+                className="relative bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
               >
                 <div className="relative h-56 w-full overflow-hidden bg-gray-100">
                   <img
@@ -327,13 +321,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('media')}
-                    className="w-full bg-gray-50 hover:bg-[#123E30] text-gray-800 hover:text-white py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  <a
+                    href={evt.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-gray-50 hover:bg-[#123E30] text-gray-800 hover:text-white py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer after:absolute after:inset-0 after:content-['']"
                   >
-                    Learn More
-                  </button>
+                    <span className="block text-center">Watch Video</span>
+                  </a>
                 </div>
               </div>
             ))}
