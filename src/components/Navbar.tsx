@@ -199,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 MSSADO
               </span>
               <span className="text-[10px] text-[#F59E0B] font-bold tracking-wider uppercase mt-0.5">
-                Charity & Development
+                climate, Water, Early Warning and DRR
               </span>
             </div>
           </button>
